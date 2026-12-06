@@ -335,7 +335,7 @@
                 ${byYear[year].map(p => `
                   <article class="publication-item">
                     <h4>${p.title}</h4>
-                    <p class="authors">${p.authors}</p>
+                    <p class="authors">${escapeHtml(p.authors).replace(/\bH\. Cheng\b/g, '<strong class="profile-author">$&</strong>')}</p>
                     <p>${p.venue}</p>
                   </article>`).join("")}
               </section>`).join("")}

@@ -131,6 +131,7 @@ h3 { font-size: 1.06rem; }
 .publication-item p { margin: 3px 0; color: var(--muted); }
 .pub-type { color: var(--accent); font-size: .73rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
 .authors { font-style: italic; }
+.authors .profile-author { color: #000; font-weight: 700; text-decoration: underline; }
 
 .article-header { padding-bottom: 30px; border-bottom: 1px solid var(--line); margin-bottom: 34px; }
 .article-header h1 { max-width: 850px; }
