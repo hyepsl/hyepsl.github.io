@@ -123,8 +123,11 @@ h3 { font-size: 1.06rem; }
 .search-box input { border: 0; outline: 0; width: 100%; font: inherit; font-size: .9rem; color: var(--ink); }
 .empty-state { background: var(--soft); padding: 20px; border-radius: 4px; color: var(--muted); }
 
+.publication-section + .publication-section { padding-top: 32px; border-top: 1px solid var(--line); }
+.publication-section .archive-year:last-child { margin-bottom: 28px; }
+.publication-section .year-title { font-size: 1.15rem; color: var(--muted); margin: 0 0 18px; }
 .publication-item { margin: 0 0 29px; padding-left: 16px; border-left: 3px solid var(--accent-soft); }
-.publication-item h3 { font-size: 1.13rem; margin: 3px 0 6px; }
+.publication-item h4 { line-height: 1.25; font-size: 1.13rem; margin: 3px 0 6px; }
 .publication-item p { margin: 3px 0; color: var(--muted); }
 .pub-type { color: var(--accent); font-size: .73rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
 .authors { font-style: italic; }

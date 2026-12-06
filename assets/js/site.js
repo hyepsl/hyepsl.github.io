@@ -318,11 +318,29 @@
 
   function renderPublications() {
     const main = mountShell("publications", "Publications");
-    const grouped = groupBy(data.publications, p => p.year);
-    const years = Object.keys(grouped).sort((a, b) => b.localeCompare(a));
+    const byType = groupBy(data.publications, p => p.type);
+    const sectionTitles = { "Journal article": "Journal Articles", Conference: "Conference Contributions" };
+    const types = [...new Set([...Object.keys(sectionTitles), ...Object.keys(byType)])];
     main.innerHTML = `
-      <header class="page-header"><p class="eyebrow">Academic output</p><h1>Publications</h1><p class="lead">Journal articles, manuscripts under review, and international conference contributions in intelligent energy systems and advanced control.</p></header>
-      ${years.map(year => `<section class="archive-year"><h2 class="year-title">${year}</h2>${grouped[year].map(p => `<article class="publication-item"><span class="pub-type">${p.type}</span><h3>${p.title}</h3><p class="authors">${p.authors}</p><p>${p.venue}</p></article>`).join("")}</section>`).join("")}`;
+      <header class="page-header"><p class="eyebrow">Academic output</p><h1>Publications</h1><p class="lead">Research in intelligent energy systems and advanced control.</p></header>
+      ${types.filter(type => byType[type]?.length).map(type => {
+        const byYear = groupBy(byType[type], p => p.year);
+        const years = Object.keys(byYear).sort((a, b) => b.localeCompare(a));
+        return `
+          <section class="publication-section">
+            <h2>${escapeHtml(sectionTitles[type] || type)}</h2>
+            ${years.map(year => `
+              <section class="archive-year">
+                <h3 class="year-title">${escapeHtml(year)}</h3>
+                ${byYear[year].map(p => `
+                  <article class="publication-item">
+                    <h4>${p.title}</h4>
+                    <p class="authors">${p.authors}</p>
+                    <p>${p.venue}</p>
+                  </article>`).join("")}
+              </section>`).join("")}
+          </section>`;
+      }).join("")}`;
   }
 
   function archiveMarkup(posts) {

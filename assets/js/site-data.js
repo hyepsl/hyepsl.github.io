@@ -1,7 +1,7 @@
 window.SITE_DATA = {
   profile: {
     name: "Hangyu",
-    nameZh: "CC",
+    nameZh: "程航宇",
     title: "Ph.D. Candidate in M.Eng",
     bio: "Microgrid control with artificial intelligence.",
     location: "Gwangju, South Korea",
@@ -15,7 +15,6 @@ window.SITE_DATA = {
   },
 
   news: [
-    { date: "2026/06/25", text: "Submitted a revision." },
     { date: "2026/06/22", text: "Participated the WHEC conference in Singapore." },
     { date: "2026/02/01", text: "Received the Chonnam National University Fellowship." }
   ],
