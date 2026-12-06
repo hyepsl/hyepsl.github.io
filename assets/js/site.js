@@ -316,26 +316,37 @@
       </section>`;
   }
 
-  function renderPublications() {
-    const main = mountShell("publications", "Publications");
+  function publicationGroups() {
     const byType = groupBy(data.publications, p => p.type);
     const sectionTitles = { "Journal article": "Journal Articles", Conference: "Conference Contributions" };
     const types = [...new Set([...Object.keys(sectionTitles), ...Object.keys(byType)])];
+    return types.filter(type => byType[type]?.length).map(type => ({
+      title: sectionTitles[type] || type,
+      publications: byType[type]
+    }));
+  }
+
+  function publicationAuthors(authors) {
+    return escapeHtml(authors).replace(/\bH\. Cheng\b/g, '<strong class="profile-author">$&</strong>');
+  }
+
+  function renderPublications() {
+    const main = mountShell("publications", "Publications");
     main.innerHTML = `
       <header class="page-header"><p class="eyebrow">Academic output</p><h1>Publications</h1><p class="lead">Research in intelligent energy systems and advanced control.</p></header>
-      ${types.filter(type => byType[type]?.length).map(type => {
-        const byYear = groupBy(byType[type], p => p.year);
+      ${publicationGroups().map(({ title, publications }) => {
+        const byYear = groupBy(publications, p => p.year);
         const years = Object.keys(byYear).sort((a, b) => b.localeCompare(a));
         return `
           <section class="publication-section">
-            <h2>${escapeHtml(sectionTitles[type] || type)}</h2>
+            <h2 class="pub-type">${escapeHtml(title)}</h2>
             ${years.map(year => `
               <section class="archive-year">
                 <h3 class="year-title">${escapeHtml(year)}</h3>
                 ${byYear[year].map(p => `
                   <article class="publication-item">
                     <h4>${p.title}</h4>
-                    <p class="authors">${escapeHtml(p.authors).replace(/\bH\. Cheng\b/g, '<strong class="profile-author">$&</strong>')}</p>
+                    <p class="authors">${publicationAuthors(p.authors)}</p>
                     <p>${p.venue}</p>
                   </article>`).join("")}
               </section>`).join("")}
@@ -473,7 +484,21 @@
       <section class="cv-section"><h2>Profile</h2><p>${data.profile.bio}</p></section>
       <section class="cv-section"><h2>Education</h2>${data.education.map(item => `<div class="cv-entry"><div><strong>${item.degree}</strong><p>${item.institution}</p><p>${item.detail}</p></div><time>${item.period}</time></div>`).join("")}</section>
       <section class="cv-section"><h2>Technical Skills</h2>${data.skills.map(skill => `<div class="cv-skill"><strong>${skill.category}</strong><p>${skill.items}</p></div>`).join("")}</section>
-      <section class="cv-section"><h2>Publications and Presentations</h2>${data.publications.map(p => `<div class="cv-entry cv-publication"><div><span class="pub-type">${p.type}</span><strong>${p.title}</strong><p>${p.authors}. ${p.venue}.</p></div><time>${p.year}</time></div>`).join("")}</section>
+      <section class="cv-section">
+        <h2>Publications and Presentations</h2>
+        ${publicationGroups().map(({ title, publications }) => `
+          <section class="cv-publication-group">
+            <h3 class="pub-type">${escapeHtml(title)}</h3>
+            ${publications.sort((a, b) => b.year.localeCompare(a.year)).map(p => `
+              <div class="cv-entry cv-publication">
+                <div>
+                  <strong class="cv-publication-title">${p.title}</strong>
+                  <p>${publicationAuthors(p.authors)}. ${p.venue}.</p>
+                </div>
+                <time>${p.year}</time>
+              </div>`).join("")}
+          </section>`).join("")}
+      </section>
       <section class="cv-section"><h2>Honors and Awards</h2><div class="award-grid">${data.awards.map(award => `<div class="award-item"><time>${award.year}</time><div><strong>${award.title}</strong><p>${award.detail}</p></div></div>`).join("")}</div></section>
       <section class="cv-section"><h2>Academic Service</h2>${data.academicService.map(item => `<div class="cv-entry"><div><strong>${item.role}</strong><p>${item.organization}</p></div></div>`).join("")}</section>`;
   }

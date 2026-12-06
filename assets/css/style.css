@@ -131,7 +131,7 @@ h3 { font-size: 1.06rem; }
 .publication-item p { margin: 3px 0; color: var(--muted); }
 .pub-type { color: var(--accent); font-size: .73rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
 .authors { font-style: italic; }
-.authors .profile-author { color: #000; font-weight: 700; text-decoration: underline; }
+.profile-author { color: #000; font-weight: 700; text-decoration: underline; }
 
 .article-header { padding-bottom: 30px; border-bottom: 1px solid var(--line); margin-bottom: 34px; }
 .article-header h1 { max-width: 850px; }
@@ -146,13 +146,15 @@ h3 { font-size: 1.06rem; }
 .cv-section { padding: 26px 0; border-bottom: 1px solid var(--line); }
 .cv-section h2 { font-size: 1.2rem; }
 .cv-entry { display: grid; grid-template-columns: 1fr 120px; gap: 28px; margin-bottom: 19px; }
-.cv-entry strong { font-size: .98rem; }
+.cv-entry > div > strong { font-size: .98rem; }
 .cv-entry p { color: var(--muted); margin: 3px 0 0; font-size: .9rem; }
 .cv-entry time { color: var(--muted); text-align: right; font-size: .85rem; }
 .cv-contact { margin: 20px 0 0; color: var(--muted); font-size: .86rem; }
 .cv-skill { display: grid; grid-template-columns: 175px 1fr; gap: 22px; margin-bottom: 16px; }
 .cv-skill p { margin: 0; color: var(--muted); font-size: .9rem; }
-.cv-publication strong { display: block; margin-top: 4px; }
+.cv-publication-group + .cv-publication-group { margin-top: 24px; }
+.cv-publication-group .pub-type { margin: 0 0 12px; }
+.cv-publication-title { display: block; margin-top: 4px; }
 .award-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 32px; }
 .award-item { display: grid; grid-template-columns: 72px 1fr; gap: 12px; align-items: start; }
 .award-item time { color: var(--accent); font-size: .82rem; font-weight: 750; }
