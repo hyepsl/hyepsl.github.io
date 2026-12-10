@@ -15,6 +15,7 @@ window.SITE_DATA = {
   },
 
   news: [
+    { date: "2026/12/10", text: "EGY manuscript has been accepted (No.5)" },
     { date: "2026/06/22", text: "Participated the WHEC conference in Singapore." },
     { date: "2026/02/01", text: "Received the Chonnam National University Fellowship." }
   ],
@@ -35,6 +36,14 @@ window.SITE_DATA = {
   ],
 
   publications: [
+    {
+      year: "2026",
+      title: "Development of an Intelligent Control Method in Green Hydrogen Microgrid Systems Using Real-Time Reinforcement Learning",
+      authors: "H. Cheng, S. Liu, J. Chen, S. Jung, and Y. B. Kim",
+      venue: "Energy",
+      type: "Journal article"
+    },
+    
     {
       year: "2026",
       title: "Hierarchical model predictive control with multi-agent reinforcement learning for eco-driving of fuel cell hybrid electric vehicles",
