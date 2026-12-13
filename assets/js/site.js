@@ -339,6 +339,12 @@
       : title;
   }
 
+  function publicationVenue(publication) {
+    if (publication.type !== "Journal article") return escapeHtml(publication.venue);
+    const [journal, ...details] = publication.venue.split(",");
+    return [`<strong>${escapeHtml(journal)}</strong>`, ...details.map(escapeHtml)].join(",");
+  }
+
   function renderPublications() {
     const main = mountShell("publications", "Publications");
     main.innerHTML = `
@@ -356,7 +362,7 @@
                   <article class="publication-item">
                     <h4>${publicationTitle(p)}</h4>
                     <p class="authors">${publicationAuthors(p.authors)}</p>
-                    <p>${p.venue}</p>
+                    <p>${publicationVenue(p)}</p>
                   </article>`).join("")}
               </section>`).join("")}
           </section>`;
@@ -506,7 +512,7 @@
               <div class="cv-entry cv-publication">
                 <div>
                   <strong class="cv-publication-title">${publicationTitle(p)}</strong>
-                  <p>${publicationAuthors(p.authors)}. ${p.venue}.</p>
+                  <p>${publicationAuthors(p.authors)}. ${publicationVenue(p)}.</p>
                 </div>
                 <time>${p.year}</time>
               </div>`).join("")}
