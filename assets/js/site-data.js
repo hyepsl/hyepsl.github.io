@@ -7,7 +7,7 @@ window.SITE_DATA = {
     location: "Gwangju, South Korea",
     affiliation: "Chonnam National University",
     email: "hycnu@outlook.com",
-    avatar: "assets/images/leo.png",
+    avatar: "assets/images/profile-hangyu.jpg",
     links: [
       { label: "Email", url: "mailto:hycnu@outlook.com", icon: "mail" },
       { label: "GitHub", url: "https://github.com/hyepsl", icon: "github" }
@@ -37,11 +37,12 @@ window.SITE_DATA = {
 
   publications: [
     {
-      year: "2026",
+      year: "2027",
       title: "Development of an Intelligent Control Method in Green Hydrogen Microgrid Systems Using Real-Time Reinforcement Learning",
       authors: "H. Cheng, S. Liu, J. Chen, S. Jung, and Y. B. Kim",
-      venue: "Energy",
-      type: "Journal article"
+      venue: "Energy, 370, 143493",
+      type: "Journal article",
+      url: "https://doi.org/10.1016/j.energy.2026.143493"
     },
     
     {

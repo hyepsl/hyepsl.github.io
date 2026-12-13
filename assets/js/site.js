@@ -288,6 +288,8 @@
 
   function renderHome() {
     const main = mountShell("home", "Home");
+    const journalCount = data.publications.filter(p => p.type === "Journal article").length;
+    const conferenceCount = data.publications.filter(p => p.type === "Conference").length;
     const latest = [...data.posts].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
     main.innerHTML = `
       <section class="intro-section">
@@ -295,8 +297,8 @@
         <h1>Micro-grid with artificial intelligence.</h1>
         <p class="lead">I am a Ph.D. candidate at CNU working on the renewable energy system and hybrid power system.</p>
         <div class="profile-stats" aria-label="Academic profile summary">
-          <div><strong>6</strong><span>Published journal articles</span></div>
-          <div><strong>3</strong><span>Conference contributions</span></div>
+          <div><strong>${journalCount}</strong><span>Published journal articles</span></div>
+          <div><strong>${conferenceCount}</strong><span>Conference contributions</span></div>
         </div>
         <div class="button-row">
           <a class="button primary" href="cv.html">View CV</a>
@@ -330,6 +332,13 @@
     return escapeHtml(authors).replace(/\bH\. Cheng\b/g, '<strong class="profile-author">$&</strong>');
   }
 
+  function publicationTitle(publication) {
+    const title = escapeHtml(publication.title);
+    return publication.url
+      ? `<a href="${escapeHtml(safeUrl(publication.url))}">${title}</a>`
+      : title;
+  }
+
   function renderPublications() {
     const main = mountShell("publications", "Publications");
     main.innerHTML = `
@@ -345,7 +354,7 @@
                 <h3 class="year-title">${escapeHtml(year)}</h3>
                 ${byYear[year].map(p => `
                   <article class="publication-item">
-                    <h4>${p.title}</h4>
+                    <h4>${publicationTitle(p)}</h4>
                     <p class="authors">${publicationAuthors(p.authors)}</p>
                     <p>${p.venue}</p>
                   </article>`).join("")}
@@ -492,7 +501,7 @@
             ${publications.sort((a, b) => b.year.localeCompare(a.year)).map(p => `
               <div class="cv-entry cv-publication">
                 <div>
-                  <strong class="cv-publication-title">${p.title}</strong>
+                  <strong class="cv-publication-title">${publicationTitle(p)}</strong>
                   <p>${publicationAuthors(p.authors)}. ${p.venue}.</p>
                 </div>
                 <time>${p.year}</time>

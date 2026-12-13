@@ -63,7 +63,7 @@ code { font-family: "SFMono-Regular", Consolas, monospace; font-size: .9em; back
 }
 
 .profile-sidebar { align-self: start; position: sticky; top: 108px; }
-.avatar { width: 176px; height: 176px; object-fit: cover; border-radius: 50%; display: block; margin: 0 auto 23px; border: 1px solid #dfe5e8; }
+.avatar { width: 176px; height: 176px; object-fit: cover; object-position: center top; border-radius: 50%; display: block; margin: 0 auto 23px; border: 1px solid #dfe5e8; }
 .profile-names h2 { font-size: 1.22rem; margin: 0; letter-spacing: -.02em; }
 .name-zh { margin: 0 0 12px; color: var(--muted); font-size: .93rem; }
 .profile-title { font-weight: 650; line-height: 1.45; margin: 0 0 10px; }
