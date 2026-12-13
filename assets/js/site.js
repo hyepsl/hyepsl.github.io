@@ -342,7 +342,7 @@
   function publicationVenue(publication) {
     if (publication.type !== "Journal article") return escapeHtml(publication.venue);
     const [journal, ...details] = publication.venue.split(",");
-    return [`<strong class="publication-journal">${escapeHtml(journal)}</strong>`, ...details.map(escapeHtml)].join(",");
+    return [`<cite class="publication-journal">${escapeHtml(journal)}</cite>`, ...details.map(escapeHtml)].join(",");
   }
 
   function renderPublications() {
