@@ -488,6 +488,7 @@
 
   function renderCV() {
     const main = mountShell("cv", "CV");
+    const firstAuthor = /^H\. Cheng\b/;
     main.innerHTML = `
       <header class="page-header cv-header"><div><p class="eyebrow">Curriculum vitae</p><h1>${data.profile.name}</h1><p class="lead">Green hydrogen microgrids · Deep reinforcement learning control · Fuel-cell hybrid energy management</p><p class="cv-contact">${data.profile.affiliation} · ${data.profile.location} · <a href="mailto:${data.profile.email}">${data.profile.email}</a></p></div><button class="button" onclick="window.print()">Print / Save PDF</button></header>
       <section class="cv-section"><h2>Profile</h2><p>${data.profile.bio}</p></section>
@@ -498,7 +499,10 @@
         ${publicationGroups().map(({ title, publications }) => `
           <section class="cv-publication-group">
             <h3 class="pub-type">${escapeHtml(title)}</h3>
-            ${publications.sort((a, b) => b.year.localeCompare(a.year)).map(p => `
+            ${publications.sort((a, b) => {
+              const firstAuthorOrder = Number(firstAuthor.test(b.authors)) - Number(firstAuthor.test(a.authors));
+              return firstAuthorOrder || b.year.localeCompare(a.year);
+            }).map(p => `
               <div class="cv-entry cv-publication">
                 <div>
                   <strong class="cv-publication-title">${publicationTitle(p)}</strong>
